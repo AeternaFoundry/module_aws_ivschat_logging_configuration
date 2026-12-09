@@ -13,6 +13,10 @@ Optional:
             - delivery_stream_name (required)
         - s3 (optional, block):
             - bucket_name (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -30,6 +34,11 @@ EOT
       s3 = optional(object({
         bucket_name = string
       }))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
